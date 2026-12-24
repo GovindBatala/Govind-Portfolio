@@ -344,7 +344,7 @@ function App() {
     if (!reply) {
       setAssistantInput(message);
       setAssistantError(
-        'This question needs the general AI service. Configure the free-tier Gemini API key on the server to answer general questions.',
+        'This question needs the general AI service. Deploy the /api/chat endpoint and configure the Gemini API key on its server to answer general questions.',
       );
       return;
     }
@@ -388,6 +388,14 @@ function App() {
             ? 'The Gemini service is not configured on the server.'
             : 'The Gemini API route is not available on this host.';
         replyFromOfflineProfile(message, reason);
+        return;
+      }
+
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        replyFromOfflineProfile(
+          message,
+          'The chat endpoint returned a webpage instead of JSON. It may not be available on this host.',
+        );
         return;
       }
 

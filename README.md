@@ -38,7 +38,9 @@ Deploy to a host that supports Vite and serverless functions, such as Vercel.
 Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) in the host's server-side
 environment settings, then redeploy. The portfolio can still build as a static
 site, but the AI chat endpoint must be hosted securely alongside it or provided
-by a separate backend.
+by a separate backend. The `npm run deploy` script publishes to GitHub Pages,
+which only hosts static files; the `/api/chat` endpoint will not run there.
+Use a serverless host or configure a separate backend for live AI answers.
 
 Voice input and speech use browser capabilities. The site prefers a US English
 voice and a male-sounding system voice when one is available; actual voices and
