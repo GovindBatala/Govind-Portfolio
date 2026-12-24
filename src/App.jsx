@@ -198,7 +198,7 @@ const BLOG_POSTS = [
   },
   {
     id: 'smart-kitchen',
-    date: 'December 2026',
+    date: 'December 14, 2026',
     tag: 'IoT & Cloud',
     title: 'Smart Kitchen Safety: Building an IoT Smoke & Fire Suppression System',
     author: 'By Govind Chand Batala',
@@ -746,7 +746,7 @@ function App() {
               <span className="resume-kicker">PDF DOWNLOAD</span>
               <h3>Govind Chand Batala</h3>
               <p className="resume-description">
-                Education, skills, projects, and experience in one document.
+                Download the Resume PDF to see my education, projects, and technical skills in detail.
               </p>
             </div>
             <a className="primary-btn resume-download" href="/Govind_Resume.pdf" download>
@@ -762,22 +762,20 @@ function App() {
             <article className="service-card">
               <h3>Frontend &amp; UI</h3>
               <p>
-                HTML5, CSS3, JavaScript, React, Vite, responsive layouts, and
-                GitHub Pages deploys.
+                HTML5, CSS3, JavaScript, React,MYSQL, and GitHub Pages deploys.
               </p>
             </article>
             <article className="service-card">
               <h3>IoT &amp; Embedded</h3>
               <p>
                 ESP8266 NodeMCU, Arduino, sensors (MQ-2, flame, DHT11, soil
-                moisture), relays, LCDs.
+                moisture), relays, LCD screen.
               </p>
             </article>
             <article className="service-card">
               <h3>Cloud &amp; Media</h3>
               <p>
-                Firebase Realtime Database, Blynk IoT, technical demos, and
-                educational video editing.
+                Firebase Realtime Database, Blynk IoT, technical demos, and video editing.
               </p>
             </article>
           </div>
@@ -813,7 +811,7 @@ function App() {
           <div className="gallery-top">
             <div>
               <h2>Gallery</h2>
-              <p>IoT workshop sessions and Tokha Ward-3 Tree Plantation photos.</p>
+              <p>Projects Photographs.</p>
             </div>
             <div className="filter-bar" role="tablist" aria-label="Gallery filters">
               <button
