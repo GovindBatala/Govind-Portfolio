@@ -700,10 +700,6 @@ function App() {
                   2024 – Ongoing (Bachelor in Information Technology)
                 </span>
                 <h4>Padmashree International College/Nilai University</h4>
-                <p>
-                  Kathmandu, Nepal — Web systems, networking, software, and
-                  applied IoT.
-                </p>
               </div>
               <div className="timeline-item">
                 <span className="date">2023 – N.E.B (Higher Secondary School)</span>
