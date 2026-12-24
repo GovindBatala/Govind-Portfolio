@@ -531,7 +531,7 @@ function App() {
           <aside className="hero-card">
             <div className="profile-frame">
               <img
-                src="/gallery/profile.jpeg"
+                src="/gallery/profilee.jpeg"
                 alt="Govind Chand Batala"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
