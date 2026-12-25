@@ -23,10 +23,10 @@ const SOCIAL_LINKS = [
     tone: 'linkedin',
   },
   {
-    label: 'YouTube',
-    href: 'https://www.youtube.com/@Govind_Batala',
-    mark: 'YT',
-    tone: 'youtube',
+    label: 'Facebook',
+    href: 'https://www.facebook.com/share/1BmGCMdYGa/',
+    mark: 'f',
+    tone: 'facebook',
   },
 ];
 
