@@ -4,14 +4,30 @@ import './App.css';
 const CONTACT_EMAIL = 'govindchandbatala@gmail.com';
 
 const SOCIAL_LINKS = [
-  { label: 'GitHub', href: 'https://github.com/GovindBatala' },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/GovindBatala',
+    mark: 'GH',
+    tone: 'github',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/govind_batala/',
+    mark: 'IG',
+    tone: 'instagram',
+  },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/govind-chand-batala-494539321',
+    mark: 'in',
+    tone: 'linkedin',
   },
-  { label: 'YouTube', href: 'https://www.youtube.com/@Govind_Batala' },
-  { label: 'Facebook', href: 'https://www.facebook.com/share/1BmGCMdYGa/' },
-  { label: 'Instagram', href: 'https://www.instagram.com/govind_batala/' },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@Govind_Batala',
+    mark: 'YT',
+    tone: 'youtube',
+  },
 ];
 
 const PROJECTS = [
@@ -476,10 +492,6 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [activePostId, setActivePostId] = useState(BLOG_POSTS[0].id);
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-  const [contactBusy, setContactBusy] = useState(false);
-  const [contactError, setContactError] = useState('');
 
   useEffect(() => {
     if (
@@ -572,62 +584,6 @@ function App() {
     id: `${activePost.id}-${section.id}`,
     label: section.title,
   }));
-
-  const emailDraftHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `Portfolio message from ${formState.name.trim() || 'visitor'}`,
-  )}&body=${encodeURIComponent(
-    `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`,
-  )}`;
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setSubmitted(false);
-    setContactError('');
-    setContactBusy(true);
-
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formState),
-        signal: controller.signal,
-      });
-
-      if (!response.headers.get('content-type')?.includes('application/json')) {
-        throw new Error(
-          'Email delivery is unavailable on this host. Use the prefilled email link below instead.',
-        );
-      }
-
-      let result;
-      try {
-        result = await response.json();
-      } catch {
-        throw new Error('The email service returned an unreadable response.');
-      }
-
-      if (!response.ok) {
-        throw new Error(result.error || 'Your message could not be sent.');
-      }
-
-      setSubmitted(true);
-      setFormState({ name: '', email: '', message: '' });
-    } catch (error) {
-      setContactError(
-        error instanceof Error && error.name === 'AbortError'
-          ? 'Sending timed out. Please try again or use the prefilled email link below.'
-          : error instanceof Error
-            ? error.message
-            : 'Your message could not be sent. Please try again or use the prefilled email link below.',
-      );
-    } finally {
-      window.clearTimeout(timeoutId);
-      setContactBusy(false);
-    }
-  };
 
   return (
     <div className="portfolio-wrapper">
@@ -1082,127 +1038,53 @@ function App() {
 
         {/* Contact */}
         <section id="contact" className="section-block contact-section">
-          <div className="section-heading">
-            <h2>Contact</h2>
-          </div>
-
-          <div className="contact-grid">
-            <aside className="contact-details-card">
-              <span className="contact-availability">
-                <span aria-hidden="true" />
-                Open to new conversations
-              </span>
-              <h3>Let’s make something meaningful.</h3>
+          <div className="contact-card">
+            <div className="contact-copy">
+              <span className="contact-kicker">GET IN TOUCH</span>
+              <h2>Open to new conversations</h2>
               <p>
-                Whether it’s a web build, an IoT experiment, or a community
-                workshop, feel free to get in touch.
+                Have an idea, a project, or a question? Email me or find me on
+                social media.
               </p>
-              <ul className="contact-list">
-                <li>
-                  <span>Email</span>
-                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                </li>
-                <li>
-                  <span>Phone</span>
-                  <a href="tel:+977-986-024-8822">+977 9766991716</a>
-                </li>
-              </ul>
-              <div className="social-links">
+              <a className="contact-email-card" href={`mailto:${CONTACT_EMAIL}`}>
+                <span className="contact-email-mark" aria-hidden="true">
+                  @
+                </span>
+                <span className="contact-email-text">
+                  <span>Email me</span>
+                  <strong>{CONTACT_EMAIL}</strong>
+                </span>
+                <span className="contact-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </div>
+
+            <div className="contact-socials">
+              <h3>Find me online</h3>
+              <div className="contact-social-grid">
                 {SOCIAL_LINKS.map((item) => (
                   <a
                     key={item.label}
+                    className="contact-social-link"
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="social-pill"
                   >
-                    {item.label}
+                    <span
+                      className={`contact-social-mark ${item.tone}`}
+                      aria-hidden="true"
+                    >
+                      {item.mark}
+                    </span>
+                    <span>{item.label}</span>
+                    <span className="contact-arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </a>
                 ))}
               </div>
-            </aside>
-
-            <form
-              className="contact-form"
-              onSubmit={handleSubmit}
-            >
-              <div className="contact-form-heading">
-                <h3>Send a message</h3>
-              </div>
-
-              <label htmlFor="contact-name">
-                Name
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  maxLength={100}
-                  required
-                  value={formState.name}
-                  onChange={(event) =>
-                    setFormState({ ...formState, name: event.target.value })
-                  }
-                  placeholder="Your name"
-                />
-              </label>
-              <label htmlFor="contact-email">
-                Email
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  maxLength={254}
-                  required
-                  value={formState.email}
-                  onChange={(event) =>
-                    setFormState({ ...formState, email: event.target.value })
-                  }
-                  placeholder="you@example.com"
-                />
-              </label>
-              <label htmlFor="contact-message">
-                Message
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows="5"
-                  maxLength={5000}
-                  required
-                  value={formState.message}
-                  onChange={(event) =>
-                    setFormState({ ...formState, message: event.target.value })
-                  }
-                  placeholder="Tell me about your project or idea..."
-                />
-              </label>
-
-              <button
-                type="submit"
-                className="primary-btn"
-                disabled={contactBusy}
-              >
-                {contactBusy ? 'Sending…' : 'Send Message'}
-                {!contactBusy && <span aria-hidden="true">↗</span>}
-              </button>
-
-              {submitted && (
-                <p className="contact-feedback success" role="status">
-                  Thanks! Your message was sent successfully.
-                </p>
-              )}
-              {contactError && (
-                <div className="contact-feedback error" role="alert">
-                  <p>{contactError}</p>
-                  <a href={emailDraftHref}>Open a prefilled email instead</a>
-                </div>
-              )}
-              <p className="contact-email-fallback">
-                Prefer your email app?{' '}
-                <a href={emailDraftHref}>Open a prefilled email</a>.
-              </p>
-            </form>
+            </div>
           </div>
         </section>
       </main>
