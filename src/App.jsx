@@ -103,40 +103,83 @@ const GALLERY_ITEMS = [
     caption: 'Pre-session hardware checks and presentation prep',
     src: '/gallery/iot-stage.jpeg',
   },
-    {
+  {
     id: 'iot-kitchen-1',
     category: 'iot-kitchen',
     title: 'Kitchen Smoke & Exhaust Fan System',
     caption: 'Kitchen safety prototype with sensors, relays, and cloud integration',
     src: '/gallery/Kitchen.jpeg',
   },
-     {
+  {
     id: 'iot-kitchen-2',
     category: 'iot-kitchen',
     title: 'Group Discussion & Prototype Review',
     caption: 'Project team with the completed Kitchen Smoke and Exhaust Fan System prototype',
     src: '/gallery/kit-discuss.jpeg',
-  },   {
+  },
+  {
     id: 'iot-kitchen-3',
     category: 'iot-kitchen',
     title: 'Interior Kitchen Layout & Sensor Placement',
     caption: 'Interior view showing the kitchen layout and sensor placements',
     src: '/gallery/kit-int.jpeg',
-  },   {
+  },
+  {
     id: 'iot-kitchen-4',
     category: 'iot-kitchen',
     title: 'Exterior Kitchen View & Wiring Setup',
     caption: 'Exterior view of the model house showing the physical structure, roof housing, and external wiring',
     src: '/gallery/kit-ext.jpeg',
   },
-  ...Array.from({ length: 7 }, (_, i) => ({
-    id: `tree-${i + 1}`,
-    category: 'plantation',
-    title: `Tree Plantation ${i + 1}`,
-    caption:
-      'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
-    src: `/gallery/t${i + 1}.jpg`,
-  })),
+  {
+    id: 'tree1',
+    category: 'plant',
+    title: 'Tree Plantation Program, Tokha Ward-3',
+    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    src: '/gallery/tt1.jpg',
+  },
+  {
+    id: 'tree2',
+    category: 'plant',
+    title: 'Tree Plantation Program, Tokha Ward-3',
+    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    src: '/gallery/tt2.jpg',
+  },
+  {
+    id: 'tree3',
+    category: 'plant',
+    title: 'Tree Plantation Program, Tokha Ward-3',
+    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    src: '/gallery/tt3.jpg',
+  },
+  {
+    id: 'tree4',
+    category: 'plant',
+    title: 'Tree Plantation Program, Tokha Ward-3',
+    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    src: '/gallery/tt4.jpg',
+  },
+  {
+    id: 'tree5',
+    category: 'plant',
+    title: 'Tree Plantation Program, Tokha Ward-3',
+    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    src: '/gallery/tt5.jpg',
+  },
+  {
+    id: 'tree6',
+    category: 'plant',
+    title: 'Tree Plantation Program, Tokha Ward-3',
+    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    src: '/gallery/tt6.jpg',
+  },
+  {
+    id: 'tree7',
+    category: 'plant',
+    title: 'Tree Plantation Program, Tokha Ward-3',
+    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    src: '/gallery/tt7.jpg',
+  },
 ];
 
 const MEDIA_HIGHLIGHTS = [
@@ -170,7 +213,7 @@ const BLOG_POSTS = [
     title:
       'Planting Change in Kathmandu: Inside Our Community Tree Plantation Initiative',
     author: 'By Govind Chand Batala',
-    image: '/gallery/t1.jpg',
+    image: '/gallery/blog-tree.jpeg',
     imageAlt: 'Students and community members at the Tokha tree plantation',
     imageCaption: 'Students and community partners planting for a greener Tokha.',
     paragraphs: [
@@ -470,7 +513,7 @@ function App() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+      { threshold: 0 },
     );
 
     document.documentElement.classList.add('motion-ready');
@@ -833,7 +876,7 @@ function App() {
                   e.currentTarget.nextElementSibling.style.display = 'flex';
                 }}
               />
-              <div className="profile-fallback">Add /gallery/profile.jpg</div>
+              <div className="profile-fallback">Add /gallery/profile.jpeg</div>
             </div>
             <div className="hero-card-footer">
               <span className="role-tag">Hey there!</span>
@@ -1272,8 +1315,8 @@ function App() {
 
               <button
                 type="button"
-                className={galleryFilter === 'plantation' ? 'active' : ''}
-                onClick={() => setGalleryFilter('plantation')}
+                className={galleryFilter === 'plant' ? 'active' : ''}
+                onClick={() => setGalleryFilter('plant')}
               >
                 Tree Plantation (7)
               </button>
@@ -1327,10 +1370,6 @@ function App() {
         <section id="contact" className="section-block contact-section">
           <div className="section-heading">
             <h2>Contact</h2>
-            <p>
-              Have a project, a question, or an idea to explore? I’d be glad to
-              hear from you.
-            </p>
           </div>
 
           <div className="contact-grid">
@@ -1372,12 +1411,9 @@ function App() {
             <form
               className="contact-form"
               onSubmit={handleSubmit}
-              aria-describedby="contact-privacy-note"
             >
               <div className="contact-form-heading">
-                <span>DROP A NOTE</span>
                 <h3>Send a message</h3>
-                <p>Fill in the details and I’ll get back to you by email.</p>
               </div>
 
               <label htmlFor="contact-name">
@@ -1427,11 +1463,6 @@ function App() {
                   placeholder="Tell me about your project or idea..."
                 />
               </label>
-
-              <p id="contact-privacy-note" className="contact-privacy-note">
-                Your message is sent to Govind’s inbox when email delivery is
-                configured. Please don’t include sensitive information.
-              </p>
 
               <button
                 type="submit"

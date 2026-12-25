@@ -50,7 +50,10 @@ html {
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
     Arial, sans-serif;
-  background-color: #ffffff;
+  background-color: #fcfaff;
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgba(112, 64, 166, 0.08), transparent 34%),
+    linear-gradient(180deg, #fffdf8 0%, #fcfaff 65%);
   color: #1e2025;
   line-height: 1.65;
   overflow-x: hidden;
@@ -66,9 +69,9 @@ body {
 .sticky-header {
   position: sticky;
   top: 0;
-  background: rgba(250, 249, 246, 0.92);
+  background: rgba(255, 253, 248, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e8e1ed;
   padding: 18px 0;
   z-index: 100;
 }
@@ -84,7 +87,7 @@ body {
 .brand-name {
   font-weight: 700;
   font-size: 1.4rem;
-  color: #000000;
+  color: #563277;
   text-decoration: none;
   letter-spacing: -0.4px;
 }
@@ -192,7 +195,7 @@ body {
 }
 
 .primary-btn {
-  background-color: #111;
+  background-color: #563277;
   color: #fff;
   transition:
     transform 180ms ease,
@@ -436,9 +439,9 @@ body {
 }
 
 .filter-bar button.active {
-  background: #111;
+  background: #563277;
   color: #fff;
-  border-color: #111;
+  border-color: #563277;
 }
 
 .gallery-grid {
@@ -1003,22 +1006,10 @@ body {
   margin-bottom: 2px;
 }
 
-.contact-form-heading > span {
-  color: #7040a6;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
 .contact-form-heading h3 {
   margin: 5px 0;
   font-size: 1.55rem;
   letter-spacing: -0.6px;
-}
-
-.contact-form-heading p {
-  color: #716b79;
-  font-size: 0.92rem;
 }
 
 .contact-form label {
@@ -1065,7 +1056,6 @@ body {
   box-shadow: 0 0 0 4px rgba(112, 64, 166, 0.11);
 }
 
-.contact-privacy-note,
 .contact-email-fallback {
   color: #77717f;
   font-size: 0.82rem;
@@ -1151,8 +1141,7 @@ body {
   color: #211b2b;
 }
 
-.assistant-panel-header p,
-.assistant-note {
+.assistant-panel-header p {
   color: #716b79;
   font-size: 0.87rem;
 }
@@ -1311,10 +1300,6 @@ body {
   font-size: 0.9rem;
 }
 
-.assistant-note {
-  margin-top: 14px;
-}
-
 .resume-card {
   display: flex;
   justify-content: space-between;
@@ -1387,8 +1372,7 @@ button:disabled {
   .services-grid,
   .projects-grid,
   .gallery-grid,
-  .media-grid,
-  .blog-selector {
+  .media-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1453,8 +1437,7 @@ button:disabled {
   .services-grid,
   .projects-grid,
   .gallery-grid,
-  .media-grid,
-  .blog-selector {
+  .media-grid {
     grid-template-columns: 1fr;
   }
 
