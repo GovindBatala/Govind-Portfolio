@@ -1078,8 +1078,17 @@ body {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 11px;
-  font-size: 0.75rem;
-  font-weight: 800;
+}
+
+.contact-social-mark svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.contact-social-mark.instagram svg {
+  fill: none;
 }
 
 .contact-social-mark.github {
