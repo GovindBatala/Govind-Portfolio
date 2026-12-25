@@ -1,5 +1,5 @@
 :root {
-  font-family: Inter, 'Segoe UI', sans-serif;
+  font-family: Inter, 'Segoe UI Variable', 'Segoe UI', Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -22,6 +22,11 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: Inter, 'Segoe UI', sans-serif;
+  font-family: Inter, 'Segoe UI Variable', 'Segoe UI', Arial, sans-serif;
   color: #17151d;
+}
+
+h1,
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
 }
