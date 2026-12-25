@@ -475,6 +475,8 @@ const BLOG_POSTS = [
 function App() {
   const [galleryFilter, setGalleryFilter] = useState('all');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
   const [activePostId, setActivePostId] = useState(BLOG_POSTS[0].id);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
@@ -494,6 +496,8 @@ function App() {
   const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [voiceListening, setVoiceListening] = useState(false);
   const recognitionRef = useRef(null);
+  const assistantControlRef = useRef(null);
+  const assistantLauncherRef = useRef(null);
 
   useEffect(() => {
     if (
@@ -524,6 +528,61 @@ function App() {
       document.documentElement.classList.remove('motion-ready');
     };
   }, []);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) {
+      return undefined;
+    }
+
+    const sections = document.querySelectorAll('.main-content > section[id]');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (first, second) =>
+              Math.abs(first.boundingClientRect.top) -
+              Math.abs(second.boundingClientRect.top),
+          );
+
+        if (visibleSections[0]) {
+          setActiveSection(visibleSections[0].target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!assistantOpen) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event) => {
+      if (
+        event.target instanceof Node &&
+        !assistantControlRef.current?.contains(event.target)
+      ) {
+        setAssistantOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setAssistantOpen(false);
+        assistantLauncherRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [assistantOpen]);
 
   useEffect(
     () => () => {
@@ -832,15 +891,174 @@ function App() {
             className={`nav-links ${menuOpen ? 'is-open' : ''}`}
             onClick={() => setMenuOpen(false)}
           >
-            <a href="#home">Home</a>
-            <a href="#assistant">AI Assistant</a>
-            <a href="#journey">Journey</a>
-            <a href="#projects">Projects</a>
-            <a href="#resume">Resume</a>
-            <a href="#blog">Blog</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#contact">Contact</a>
+            {[
+              ['home', 'Home'],
+              ['journey', 'Journey'],
+              ['projects', 'Projects'],
+              ['resume', 'Resume'],
+              ['blog', 'Blog'],
+              ['gallery', 'Gallery'],
+              ['contact', 'Contact'],
+            ].map(([id, label]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={activeSection === id ? 'active' : ''}
+                aria-current={activeSection === id ? 'location' : undefined}
+                onClick={() => setActiveSection(id)}
+              >
+                {label}
+              </a>
+            ))}
           </nav>
+
+          <div className="assistant-control" ref={assistantControlRef}>
+            <button
+              ref={assistantLauncherRef}
+              type="button"
+              className={`copilot-launcher ${assistantOpen ? 'is-open' : ''}`}
+              aria-label={assistantOpen ? 'Close Copilot' : 'Open Copilot'}
+              aria-haspopup="dialog"
+              aria-expanded={assistantOpen}
+              aria-controls="copilot-popover"
+              title="Copilot"
+              onClick={() => setAssistantOpen((open) => !open)}
+            >
+              <span aria-hidden="true">✦</span>
+              <span className="copilot-label">Copilot</span>
+            </button>
+
+            {assistantOpen && (
+              <aside
+                className="assistant-popover"
+                id="copilot-popover"
+                role="dialog"
+                aria-label="Copilot assistant"
+              >
+                <div className="assistant-panel-header">
+                  <div>
+                    <span className="assistant-status-dot" aria-hidden="true" />
+                    <strong>Copilot</strong>
+                    <p>Ask about Govind’s work and projects.</p>
+                  </div>
+                  <div className="assistant-popover-actions">
+                    <button
+                      type="button"
+                      className={`voice-toggle ${voiceEnabled ? 'is-active' : ''}`}
+                      aria-pressed={voiceEnabled}
+                      onClick={toggleVoiceOutput}
+                    >
+                      {voiceEnabled ? 'Voice on' : 'Enable voice'}
+                    </button>
+                    <button
+                      type="button"
+                      className="assistant-close"
+                      aria-label="Close Copilot"
+                      onClick={() => {
+                        setAssistantOpen(false);
+                        assistantLauncherRef.current?.focus();
+                      }}
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+
+                <div className="assistant-messages" role="log" aria-live="polite">
+                  {assistantMessages.map((message, index) => (
+                    <p
+                      key={`${message.role}-${index}`}
+                      className={`assistant-message ${message.role}`}
+                    >
+                      {message.content}
+                    </p>
+                  ))}
+                  {assistantBusy && (
+                    <p className="assistant-message assistant" role="status">
+                      Thinking…
+                    </p>
+                  )}
+                </div>
+
+                <div
+                  className="assistant-suggestions"
+                  aria-label="Suggested questions"
+                >
+                  {[
+                    'What do you study?',
+                    'Tell me about your IoT projects.',
+                    'What workshops have you led?',
+                  ].map((question) => (
+                    <button
+                      key={question}
+                      type="button"
+                      disabled={assistantBusy}
+                      onClick={(event) => {
+                        void sendAssistantMessage(question);
+                        event.currentTarget.blur();
+                      }}
+                    >
+                      {question}
+                    </button>
+                  ))}
+                </div>
+
+                <form
+                  className="assistant-form"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void sendAssistantMessage(assistantInput);
+                    event.currentTarget
+                      .querySelector('button[type="submit"]')
+                      .blur();
+                  }}
+                >
+                  <label className="sr-only" htmlFor="assistant-question">
+                    Ask a question about Govind
+                  </label>
+                  <textarea
+                    id="assistant-question"
+                    rows="2"
+                    maxLength="1200"
+                    value={assistantInput}
+                    onChange={(event) => setAssistantInput(event.target.value)}
+                    placeholder="Ask a question about Govind…"
+                    disabled={assistantBusy}
+                  />
+                  <div className="assistant-actions">
+                    <button
+                      type="button"
+                      className="voice-input-btn"
+                      onClick={startVoiceInput}
+                      disabled={assistantBusy || voiceListening}
+                      aria-label="Ask by voice"
+                      aria-pressed={voiceListening}
+                    >
+                      {voiceListening ? 'Listening…' : 'Use microphone'}
+                    </button>
+                    <button
+                      type="submit"
+                      className="primary-btn"
+                      disabled={assistantBusy || !assistantInput.trim()}
+                    >
+                      {assistantBusy ? 'Thinking…' : 'Ask'}
+                    </button>
+                  </div>
+                </form>
+
+                {assistantError && (
+                  <p className="assistant-error" role="alert">
+                    {assistantError}
+                  </p>
+                )}
+                {assistantNotice && (
+                  <p className="assistant-mode-notice" role="status">
+                    {assistantNotice}
+                  </p>
+                )}
+              </aside>
+            )}
+          </div>
         </div>
       </header>
 
@@ -889,124 +1107,6 @@ function App() {
               </a>
             </div>
           </aside>
-        </section>
-
-        <section id="assistant" className="section-block assistant-section">
-          <div className="section-heading">
-            <h2>Ask Govind</h2>
-            <p>
-              Curious about my work, education, or projects? Ask my portfolio
-              assistant by typing or speaking.
-            </p>
-          </div>
-
-          <div className="assistant-panel">
-            <div className="assistant-panel-header">
-              <div>
-                <span className="assistant-status-dot" aria-hidden="true" />
-                <strong>Govind’s portfolio assistant</strong>
-                <p>Answers are based on information shared in this portfolio.</p>
-              </div>
-              <button
-                type="button"
-                className={`voice-toggle ${voiceEnabled ? 'is-active' : ''}`}
-                aria-pressed={voiceEnabled}
-                onClick={toggleVoiceOutput}
-              >
-                {voiceEnabled ? 'Voice on' : 'Enable voice'}
-              </button>
-            </div>
-
-            <div className="assistant-messages" role="log" aria-live="polite">
-              {assistantMessages.map((message, index) => (
-                <p
-                  key={`${message.role}-${index}`}
-                  className={`assistant-message ${message.role}`}
-                >
-                  {message.content}
-                </p>
-              ))}
-              {assistantBusy && (
-                <p className="assistant-message assistant" role="status">
-                  Thinking…
-                </p>
-              )}
-            </div>
-
-            <div className="assistant-suggestions" aria-label="Suggested questions">
-              {[
-                'What do you study?',
-                'Tell me about your IoT projects.',
-                'What workshops have you led?',
-              ].map((question) => (
-                <button
-                  key={question}
-                  type="button"
-                  disabled={assistantBusy}
-                  onClick={(event) => {
-                    void sendAssistantMessage(question);
-                    event.currentTarget.blur();
-                  }}
-                >
-                  {question}
-                </button>
-              ))}
-            </div>
-
-            <form
-              className="assistant-form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void sendAssistantMessage(assistantInput);
-                event.currentTarget
-                  .querySelector('button[type="submit"]')
-                  .blur();
-              }}
-            >
-              <label className="sr-only" htmlFor="assistant-question">
-                Ask a question about Govind
-              </label>
-              <textarea
-                id="assistant-question"
-                rows="2"
-                maxLength="1200"
-                value={assistantInput}
-                onChange={(event) => setAssistantInput(event.target.value)}
-                placeholder="Ask a question about Govind…"
-                disabled={assistantBusy}
-              />
-              <div className="assistant-actions">
-                <button
-                  type="button"
-                  className="voice-input-btn"
-                  onClick={startVoiceInput}
-                  disabled={assistantBusy || voiceListening}
-                  aria-label="Ask by voice"
-                  aria-pressed={voiceListening}
-                >
-                  {voiceListening ? 'Listening…' : 'Use microphone'}
-                </button>
-                <button
-                  type="submit"
-                  className="primary-btn"
-                  disabled={assistantBusy || !assistantInput.trim()}
-                >
-                  {assistantBusy ? 'Thinking…' : 'Ask'}
-                </button>
-              </div>
-            </form>
-
-            {assistantError && (
-              <p className="assistant-error" role="alert">
-                {assistantError}
-              </p>
-            )}
-            {assistantNotice && (
-              <p className="assistant-mode-notice" role="status">
-                {assistantNotice}
-              </p>
-            )}
-          </div>
         </section>
 
         {/* Journey */}
