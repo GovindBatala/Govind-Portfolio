@@ -183,7 +183,7 @@ const GALLERY_ITEMS = [
 
 const MEDIA_HIGHLIGHTS = [
   {
-    title: 'IOT (Internet of Things) Workshop !!',
+    title: 'IoT (Internet of Things) Workshop !!',
     meta: 'YouTube • Code With Govind',
     summary:
       'Hands-on walkthrough of sensors and automated response from the Grade 9 workshop.',
