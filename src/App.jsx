@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import { answerFromProfile } from './profileInfo.js';
 
+const CONTACT_EMAIL = 'govindchandbatala@gmail.com';
+
 const SOCIAL_LINKS = [
   { label: 'GitHub', href: 'https://github.com/GovindBatala' },
   {
@@ -18,25 +20,25 @@ const PROJECTS = [
     title: 'Vintage Cafe',
     tag: 'Web Development',
     description:
-      'Responsive cafe website showcasing menu items, ambiance, and brand identity.',
+      'A cafe showcasing menu items, ambiance, and brand identity.',
     href: 'https://govindbatala.github.io/Vintage_Cafe/',
-    linkLabel: 'Visit Live Site',
+    linkLabel: 'Visit Site',
   },
   {
     title: 'Hoodie Store',
-    tag: 'E-Commerce UI',
+    tag: 'E-Commerce',
     description:
       'Online storefront concept for apparel browsing, product cards, and showcase layouts.',
     href: 'https://govindbatala.github.io/Hoodie_Store/',
-    linkLabel: 'Visit Live Site',
+    linkLabel: 'Visit Site',
   },
   {
     title: 'E-Learning Platform',
-    tag: 'Web Application',
+    tag: 'Education & Learning',
     description:
       'Student-focused web platform designed for structured courses and learning resources.',
     href: 'https://govindbatala.github.io/E-Learning_Platform/',
-    linkLabel: 'Visit Live Site',
+    linkLabel: 'Visit Site',
   },
   {
     title: 'IoT Kitchen Smoke & Exhaust Fan System',
@@ -44,7 +46,7 @@ const PROJECTS = [
     description:
       'ESP8266 NodeMCU system using MQ-2 smoke and flame sensors, 2-channel relay, water pump, buzzer, 16x2 LCD, Blynk, and Firebase Realtime Database.',
     href: 'https://youtu.be/hoOHPn_iNxw?si=Bl8I-Zc-MKF-h2Mq',
-    linkLabel: 'Watch Demo',
+    linkLabel: 'Watch Video',
   },
   {
     title: 'Smart Irrigation System',
@@ -52,18 +54,10 @@ const PROJECTS = [
     description:
       'Automated soil moisture monitoring that triggers a water pump when dry and stops once moisture reaches target levels.',
     href: 'https://youtu.be/Ry8DwwmHbAM?si=3WpHLoXe8YXFb8x2',
-    linkLabel: 'Watch Demo',
+    linkLabel: 'Watch Video',
   },
   {
-    title: 'Firebase IoT Practical (DHT11 & Soil Moisture)',
-    tag: 'IoT Telemetry',
-    description:
-      'Smart greenhouse practical streaming temperature, humidity, and soil moisture readings to Firebase.',
-    href: 'https://youtu.be/iLW7TuAJblU?si=EMTcEyFsaJvb4uFQ',
-    linkLabel: 'Watch Practical',
-  },
-  {
-    title: 'Smart Kitchen Safety Showcase',
+    title: 'Smart Kitchen Safety System',
     tag: 'LinkedIn Highlight',
     description:
       'LinkedIn breakdown of smart kitchen safety prototyping and connected hardware.',
@@ -76,7 +70,7 @@ const GALLERY_ITEMS = [
   {
     id: 'iot-1',
     category: 'iot',
-    title: 'Grade 9 IoT Workshop — Live Hardware Demo',
+    title: 'Grade 9 IoT Workshop - Live Hardware Demo',
     caption:
       'Smart Community Garden & Environmental Safety Hub (20 Nov 2026, Padmashree College)',
     src: '/gallery/iot-demo.jpg',
@@ -84,7 +78,7 @@ const GALLERY_ITEMS = [
   {
     id: 'iot-2',
     category: 'iot',
-    title: 'Grade 9 IoT Workshop — Group Photo',
+    title: 'Grade 9 IoT Workshop - Group Photo',
     caption: 'Students, teammates, and workshop banner at Padmashree College',
     src: '/gallery/iot-group.jpeg',
   },
@@ -109,10 +103,36 @@ const GALLERY_ITEMS = [
     caption: 'Pre-session hardware checks and presentation prep',
     src: '/gallery/iot-stage.jpeg',
   },
-  ...Array.from({ length: 9 }, (_, i) => ({
+    {
+    id: 'iot-kitchen-1',
+    category: 'iot-kitchen',
+    title: 'Kitchen Smoke & Exhaust Fan System',
+    caption: 'Kitchen safety prototype with sensors, relays, and cloud integration',
+    src: '/gallery/Kitchen.jpeg',
+  },
+     {
+    id: 'iot-kitchen-2',
+    category: 'iot-kitchen',
+    title: 'Group Discussion & Prototype Review',
+    caption: 'Project team with the completed Kitchen Smoke and Exhaust Fan System prototype',
+    src: '/gallery/kit-discuss.jpeg',
+  },   {
+    id: 'iot-kitchen-3',
+    category: 'iot-kitchen',
+    title: 'Interior Kitchen Layout & Sensor Placement',
+    caption: 'Interior view showing the kitchen layout and sensor placements',
+    src: '/gallery/kit-int.jpeg',
+  },   {
+    id: 'iot-kitchen-4',
+    category: 'iot-kitchen',
+    title: 'Exterior Kitchen View & Wiring Setup',
+    caption: 'Exterior view of the model house showing the physical structure, roof housing, and external wiring',
+    src: '/gallery/kit-ext.jpeg',
+  },
+  ...Array.from({ length: 7 }, (_, i) => ({
     id: `tree-${i + 1}`,
     category: 'plantation',
-    title: `Tree Plantation Picture ${i + 1}`,
+    title: `Tree Plantation ${i + 1}`,
     caption:
       'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
     src: `/gallery/t${i + 1}.jpg`,
@@ -135,7 +155,7 @@ const MEDIA_HIGHLIGHTS = [
     href: 'https://youtu.be/gFkxA4UciGg?si=uWYGAzSQQPa4Va5g',
   },
   {
-    title: 'Tree Plantation Program — Tokha Ward-3',
+    title: 'Tree Plantation Program, Tokha Ward-3',
     meta: 'LinkedIn Post',
     summary: 'Community reforestation recap and field documentation.',
     href: 'https://www.linkedin.com/posts/govind-chand-batala-494539321_tree-plantation-program-at-tokha-ward-3-ugcPost-7492068396902248448-aFdu/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFFqPnAB4rX94aE7wHI0TUUEGL_MRTnF6yk',
@@ -150,6 +170,9 @@ const BLOG_POSTS = [
     title:
       'Planting Change in Kathmandu: Inside Our Community Tree Plantation Initiative',
     author: 'By Govind Chand Batala',
+    image: '/gallery/t1.jpg',
+    imageAlt: 'Students and community members at the Tokha tree plantation',
+    imageCaption: 'Students and community partners planting for a greener Tokha.',
     paragraphs: [
       'As an IT student in Kathmandu, most of my days are spent staring at screens—building web applications, wiring up sensors, and debugging code. But on August 7, 2026, my classmates and I stepped away from our laptops to take on a very different kind of project: putting roots into the ground under the Nature Conservation Project in Bagmati Province.',
       'What started as a student-led initiative at Padmashree College quickly grew into a real, hands-on community effort in Kathmandu. Here is a look at how we made it happen, the support that made it possible, and what we learned along the way.',
@@ -176,6 +199,9 @@ const BLOG_POSTS = [
     title:
       'Bringing IoT to Life: Teaching Grade 9 Students Through a Smart Community Garden Workshop',
     author: 'By Govind Chand Batala',
+    image: '/gallery/iot-demo.jpg',
+    imageAlt: 'Govind demonstrating a sensor-powered IoT project to students',
+    imageCaption: 'A live sensor demonstration at the Smart Community Garden workshop.',
     paragraphs: [
       'As an IT student at Padmashree College, my days are usually spent debugging code and building web apps. But on November 20, 2026, I stepped into the role of a workshop facilitator. Along with my teammates Bishal Bista, Prabhav Kumar, and Shiva Sharan Dahal, I delivered a live, hands-on Internet of Things (IoT) workshop for Grade 9 students titled "Smart Community Garden & Environmental Safety Hub."',
       'Our goal was simple: take concepts like sensors, microcontrollers, and automation—things that often feel abstract in textbooks—and show how they actually work in the real world.',
@@ -199,25 +225,207 @@ const BLOG_POSTS = [
   {
     id: 'smart-kitchen',
     date: 'December 14, 2026',
-    tag: 'IoT & Cloud',
-    title: 'Smart Kitchen Safety: Building an IoT Smoke & Fire Suppression System',
+    tag: 'IoT & Home Safety',
+    title: 'Building an IoT-Based Kitchen Smoke & Exhaust Fan System',
     author: 'By Govind Chand Batala',
-    paragraphs: [
-      'Kitchen hazards can escalate in seconds, and waiting for human reaction isn’t always enough. As a team at Padmashree College, we wanted to build something proactive—an automated system that detects danger, alerts you immediately, and takes physical action to keep the space safe.',
-      'Hardware: ESP8266 NodeMCU, MQ-2 Smoke Sensor, Flame Sensor, 2-Channel Relay Module, Water Pump, Buzzer, Breadboard & Jumper Wires. Software & Cloud: Arduino IDE, Firebase Realtime Database, and Blynk App.',
+    image: '/gallery/Kitchen.jpeg',
+    imageAlt:
+      'Nexus Group presenting its model kitchen smoke and exhaust fan system',
+    imageCaption:
+      'The Nexus Group with its kitchen safety prototype at Padmashree College.',
+    sections: [
+      {
+        id: 'introduction',
+        title: 'Introduction: Why Automate Kitchen Safety?',
+        paragraphs: [
+          'The kitchen is the heart of a home, but smoke, combustible gases, and accidental flames can become dangerous before anyone notices. A traditional exhaust fan depends on someone being nearby to switch it on.',
+          'For our Internet of Things course, our team built a connected kitchen-safety prototype that monitors smoke and flame conditions, reacts locally, and shares status updates through Blynk IoT and Firebase.',
+        ],
+      },
+      {
+        id: 'the-problem',
+        title: 'The Problem with Traditional Kitchen Ventilation',
+        items: [
+          {
+            label: 'Delayed response.',
+            description:
+              'Smoke or gas may build up if nobody is available to start the fan.',
+          },
+          {
+            label: 'Limited alerts.',
+            description:
+              'A standard fan does not detect flames or sound an integrated warning.',
+          },
+          {
+            label: 'No remote visibility.',
+            description:
+              'Without a connected monitor, there is no way to check the system status from a phone.',
+          },
+        ],
+      },
+      {
+        id: 'architecture',
+        title: 'Project Overview & System Architecture',
+        paragraphs: [
+          'An ESP8266 NodeMCU sits at the centre of the prototype. It reads the sensors and makes the response decisions locally; relays switch the higher-current devices, while Wi-Fi carries monitoring data to the cloud.',
+        ],
+        items: [
+          {
+            label: 'Inputs.',
+            description: 'MQ-2 smoke and gas sensor, plus an infrared flame sensor.',
+          },
+          {
+            label: 'Controller.',
+            description:
+              'ESP8266 NodeMCU, programmed in Arduino IDE, evaluates sensor readings against configured conditions.',
+          },
+          {
+            label: 'Local response.',
+            description:
+              'Exhaust fan, buzzer, prototype water pump, LCD, and indicator lights.',
+          },
+          {
+            label: 'Connected monitoring.',
+            description:
+              'Wi-Fi links the prototype to Blynk IoT and Firebase Realtime Database.',
+          },
+        ],
+      },
+      {
+        id: 'hardware',
+        title: 'Hardware Components & Pin Configuration',
+        paragraphs: [
+          'The sensor and display connect to the NodeMCU GPIO pins. Active-LOW relay modules isolate the fan and pump loads from the controller.',
+        ],
+        table: {
+          headers: ['Component', 'ESP8266 pin', 'Role'],
+          rows: [
+            ['MQ-2 smoke & gas sensor', 'A0 (analog)', 'Reads smoke/gas level; project threshold is 500.'],
+            ['Flame sensor', 'D6 (digital)', 'LOW indicates flame detected.'],
+            ['Exhaust fan relay', 'D7 (digital)', 'Active-LOW; runs on smoke alert or manual override.'],
+            ['Water pump relay', 'D3 (digital)', 'Active-LOW; prototype fire-response output.'],
+            ['Emergency buzzer', 'D5 (digital)', 'Sounds when the flame sensor detects a fire condition.'],
+            ['16×2 I2C LCD', 'D2 (SDA), D1 (SCL)', 'Local readings and status; I2C address 0x27.'],
+            ['LED lights', 'Power rail', 'Illuminate the kitchen model.'],
+          ],
+        },
+        note:
+          'The MQ-2 threshold is a prototype analog reading, not a certified gas concentration in ppm. D3 is an ESP8266 boot-configuration pin, so check relay behaviour during startup. Use suitably rated isolated relays and external supplies for higher-current loads; never connect mains loads directly to the NodeMCU.',
+      },
+      {
+        id: 'software',
+        title: 'Software Stack & Cloud Integration',
+        items: [
+          {
+            label: 'Arduino IDE.',
+            description: 'Used to develop and flash the NodeMCU firmware.',
+          },
+          {
+            label: 'Blynk IoT.',
+            description:
+              'Shows live readings and status, offers a manual fan override, and sends hazard notifications with a three-second cooldown.',
+          },
+          {
+            label: 'Firebase Realtime Database.',
+            description:
+              'Stores structured updates under /KitchenSafety, including sensor values, alert states, fan mode, relay, and buzzer status.',
+          },
+          {
+            label: 'Wi-Fi.',
+            description:
+              'The ESP8266 uses its built-in 2.4 GHz Wi-Fi to connect directly to the cloud without a separate gateway.',
+          },
+        ],
+      },
+      {
+        id: 'response',
+        title: 'How It Works: Smoke vs. Fire Response',
+        paragraphs: [
+          'The controller separates ventilation from the fire response so each sensor condition can trigger its own local action without waiting for a cloud round-trip.',
+        ],
+        items: [
+          {
+            label: 'Smoke or gas.',
+            description:
+              'At an MQ-2 reading of 500 or above, the fan turns on, the LCD shows a smoke alert, and Blynk sends a notification.',
+          },
+          {
+            label: 'Flame.',
+            description:
+              'When the flame sensor reads LOW, the buzzer and prototype pump activate together, the LCD displays a fire alert, and a mobile notification is sent.',
+          },
+          {
+            label: 'Network interruption.',
+            description:
+              'Sensor decisions and local outputs run on the NodeMCU, so those responses do not depend on a live cloud connection.',
+          },
+        ],
+      },
+      {
+        id: 'testing',
+        title: 'Testing & Real-World Results',
+        paragraphs: [
+          'We tested the prototype under controlled conditions, checking both its local responses and cloud updates.',
+        ],
+        table: {
+          headers: ['Test', 'Observed result'],
+          rows: [
+            ['MQ-2 smoke detection', 'Smoke detection demonstrated.'],
+            ['Automatic exhaust fan', 'Fan activated without manual input.'],
+            ['Flame detection', 'Flame condition detected by the sensor.'],
+            ['Buzzer & water pump', 'Both activated together during the demonstration.'],
+            ['LCD display', 'Readings and alert states appeared locally.'],
+            ['Blynk & Firebase', 'Dashboard data synced and mobile alerts were received.'],
+          ],
+        },
+      },
+      {
+        id: 'challenges',
+        title: 'Challenges Faced & Engineering Solutions',
+        items: [
+          {
+            label: 'Sensor accuracy.',
+            description:
+              'MQ-2 readings vary with warm-up time and surrounding conditions, so we calibrated the project threshold through repeated tests.',
+          },
+          {
+            label: 'Power stability.',
+            description:
+              'The fan and pump can draw more current than the controller; relays and appropriate separate power arrangements help isolate those loads.',
+          },
+          {
+            label: 'Cloud integration.',
+            description:
+              'We tested sensors, actuators, and each cloud endpoint individually before combining Blynk and Firebase in the full build.',
+          },
+        ],
+      },
+      {
+        id: 'conclusion',
+        title: 'Conclusion & Future Scope',
+        paragraphs: [
+          'This project brought sensing, local automation, and cloud monitoring together in an affordable academic prototype. It also showed why decisions that affect immediate safety should continue to work at the device, even when a network is unavailable.',
+          'Future improvements could include higher-precision gas sensors, temperature and humidity monitoring, backup battery power, MQTT support, and stronger end-to-end data security.',
+        ],
+        note:
+          'Safety notice: This is an academic demonstration. The MQ-2 sensor and prototype water pump are not certified gas-detection or fire-extinguishing equipment and must not replace approved safety devices.',
+      },
+      {
+        id: 'credits',
+        title: 'Project Credits & Demo Video',
+        paragraphs: [
+          'Course: EC3276 — Internet of Things, Bachelor of Information Technology (Hons).',
+          'Institution: Padmashree College, Department of Information Technology. Supervisor: Er. Saroj Chaudhary.',
+          'Nexus Group: Biplav Adhikari, Bibek Basnet, Govind Batala, and Samikshya Thapa.',
+        ],
+        links: [
+          {
+            label: 'Watch the project demo',
+            href: 'https://youtu.be/hoOHPn_iNxw?si=Bl8I-Zc-MKF-h2Mq',
+          },
+        ],
+      },
     ],
-    subheading: 'How It Works: Trigger to Extinguish',
-    body: [
-      'Smoke Detection: If the MQ-2 sensor detects smoke, it sends an alert and turns on the exhaust fan automatically to push smoke out.',
-      'Flame & Fire Suppression: If the flame sensor detects fire, the buzzer sounds and the water pump activates to spray water and contain the hazard.',
-      'Cloud Sync: Live telemetry is sent to Blynk and Firebase for remote monitoring, alerts, and manual overrides.',
-    ],
-    takeaways: [
-      'Team: Govind Chand Batala (Team Leader), Samikshya Thapa, Biplav Adhikari, and Bibek Basnet.',
-      'Accessible components like ESP8266 paired with real-time cloud tools can turn common household risks into automated safety systems.',
-    ],
-    closing:
-      'Combining hardware, firmware, and cloud monitoring proved how practical embedded engineering can be.',
   },
 ];
 
@@ -227,6 +435,8 @@ function App() {
   const [activePostId, setActivePostId] = useState(BLOG_POSTS[0].id);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [contactBusy, setContactBusy] = useState(false);
+  const [contactError, setContactError] = useState('');
   const [assistantMessages, setAssistantMessages] = useState([
     {
       role: 'assistant',
@@ -289,11 +499,88 @@ function App() {
 
   const activePost =
     BLOG_POSTS.find((post) => post.id === activePostId) || BLOG_POSTS[0];
+  const articleSections = activePost.sections || [
+    {
+      id: 'overview',
+      title: 'Overview',
+      paragraphs: activePost.paragraphs,
+    },
+    {
+      id: 'story',
+      title: activePost.subheading,
+      paragraphs: activePost.body,
+    },
+    {
+      id: 'takeaways',
+      title: 'Key Takeaways',
+      items: activePost.takeaways,
+    },
+    {
+      id: 'closing',
+      title: 'Final Thoughts',
+      paragraphs: [activePost.closing],
+      tone: 'closing',
+    },
+  ];
+  const blogSections = articleSections.map((section) => ({
+    id: `${activePost.id}-${section.id}`,
+    label: section.title,
+  }));
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setFormState({ name: '', email: '', message: '' });
+  const emailDraftHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    `Portfolio message from ${formState.name.trim() || 'visitor'}`,
+  )}&body=${encodeURIComponent(
+    `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`,
+  )}`;
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setSubmitted(false);
+    setContactError('');
+    setContactBusy(true);
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formState),
+        signal: controller.signal,
+      });
+
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error(
+          'Email delivery is unavailable on this host. Use the prefilled email link below instead.',
+        );
+      }
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error('The email service returned an unreadable response.');
+      }
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Your message could not be sent.');
+      }
+
+      setSubmitted(true);
+      setFormState({ name: '', email: '', message: '' });
+    } catch (error) {
+      setContactError(
+        error instanceof Error && error.name === 'AbortError'
+          ? 'Sending timed out. Please try again or use the prefilled email link below.'
+          : error instanceof Error
+            ? error.message
+            : 'Your message could not be sent. Please try again or use the prefilled email link below.',
+      );
+    } finally {
+      window.clearTimeout(timeoutId);
+      setContactBusy(false);
+    }
   };
 
   const speakAnswer = (text) => {
@@ -503,12 +790,12 @@ function App() {
             onClick={() => setMenuOpen(false)}
           >
             <a href="#home">Home</a>
+            <a href="#assistant">AI Assistant</a>
             <a href="#journey">Journey</a>
             <a href="#projects">Projects</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#blog">Blog</a>
-            <a href="#assistant">AI Assistant</a>
             <a href="#resume">Resume</a>
+            <a href="#blog">Blog</a>
+            <a href="#gallery">Gallery</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -519,7 +806,7 @@ function App() {
         <section id="home" className="hero-section">
           <div className="hero-text">
             <span className="eyebrow">BIT STUDENT • WEB &amp; IOT EXPLORER</span>
-            <h1>Building connected web experiences and practical IoT systems.</h1>
+            <h1>Bridging digital experiences with physical IoT Systems.</h1>
             <p>
               I am Govind Chand Batala, a Bachelor in Information Technology (BIT)
               student at Padmashree College in Kathmandu. My work spans responsive
@@ -676,13 +963,6 @@ function App() {
                 {assistantNotice}
               </p>
             )}
-            <p className="assistant-note">
-              General answers use Gemini model knowledge when configured (not
-              live web search). Free-tier limits apply, and its terms may use
-              prompts to improve services; don’t enter sensitive information.
-              Govind profile answers remain available locally. Spoken replies
-              prefer a clear US English voice when available.
-            </p>
           </div>
         </section>
 
@@ -712,6 +992,14 @@ function App() {
             </article>
             <article className="card">
               <h3>Workshops &amp; Impact</h3>
+                           <div className="timeline-item">
+                <span className="date">Aug 2026</span>
+                <h4>Tree Plantation, Tokha Ward-3</h4>
+                <p>
+                  Collaborative plantation initiative with Padmashree College
+                  &amp; Clean up Nepal.
+                </p>
+              </div>
               <div className="timeline-item">
                 <span className="date">Nov 2026</span>
                 <h4>Grade 9 IoT Workshop</h4>
@@ -721,57 +1009,36 @@ function App() {
                 </p>
               </div>
               <div className="timeline-item">
-                <span className="date">Aug 2026</span>
-                <h4>Tree Plantation — Tokha Ward-3</h4>
+                <span className="date">Dec 2026</span>
+                <h4>Kitchen Smoke & Exhaust Fan System</h4>
                 <p>
-                  Collaborative plantation initiative with Padmashree College
-                  &amp; Clean up Nepal.
+                  An IOT safety system designed for home kitchen.
                 </p>
               </div>
             </article>
           </div>
         </section>
 
-        <section id="resume" className="section-block resume-section">
-          <div className="section-heading">
-            <h2>Resume</h2>
-            <p>Download my resume for a full overview of my experience and skills.</p>
-          </div>
-          <div className="resume-card">
-            <div>
-              <span className="resume-kicker">PDF DOWNLOAD</span>
-              <h3>Govind Chand Batala</h3>
-              <p className="resume-description">
-                Download the Resume PDF to see my education, projects, and technical skills in detail.
-              </p>
-            </div>
-            <a className="primary-btn resume-download" href="/Govind_Resume.pdf" download>
-              Download Resume <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </section>
-
-        {/* Capabilities & Stack */}
+        {/* Skills */}
         <section className="section-block">
-          <h2>Capabilities &amp; Stack</h2>
+          <h2>Skills</h2>
           <div className="services-grid">
             <article className="service-card">
               <h3>Frontend &amp; UI</h3>
               <p>
-                HTML5, CSS3, JavaScript, React,MYSQL, and GitHub Pages deploys.
+                HTML5, CSS3, JavaScript, ,MYSQL, and GitHub.
               </p>
             </article>
             <article className="service-card">
               <h3>IoT &amp; Embedded</h3>
               <p>
-                ESP8266 NodeMCU, Arduino, sensors (MQ-2, flame, DHT11, soil
-                moisture), relays, LCD screen.
+                ESP8266 NodeMCU, Arduino, sensors.
               </p>
             </article>
             <article className="service-card">
               <h3>Cloud &amp; Media</h3>
               <p>
-                Firebase Realtime Database, Blynk IoT, technical demos, and video editing.
+                Firebase Realtime Database, Blynk IoT and Video editing, Photography.
               </p>
             </article>
           </div>
@@ -780,8 +1047,8 @@ function App() {
         {/* Projects */}
         <section id="projects" className="section-block">
           <div className="section-heading">
-            <h2>Selected Projects</h2>
-            <p>Live web builds, IoT prototypes, and community highlights.</p>
+            <h2>Projects</h2>
+            <p>Live web builds, IoT Projects, and community highlights.</p>
           </div>
           <div className="projects-grid">
             {PROJECTS.map((project) => (
@@ -802,12 +1069,182 @@ function App() {
           </div>
         </section>
 
+        <section id="resume" className="section-block resume-section">
+          <div className="section-heading">
+            <h2>Resume</h2>
+          </div>
+          <div className="resume-card">
+            <div>
+              <span className="resume-kicker">PDF DOWNLOAD</span>
+              <h3>Govind Chand Batala</h3>
+              <p className="resume-description">
+                Download the Resume PDF to see my education, projects, and technical skills in detail.
+              </p>
+            </div>
+            <a className="primary-btn resume-download" href="/Govind_Resume.pdf" download>
+              Download Resume <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </section>
+
+        {/* Blog */}
+        <section id="blog" className="section-block">
+          <div className="section-heading">
+            <h2>Blog</h2>
+            <p>Full write-ups from fieldwork, workshops, and hardware builds.</p>
+          </div>
+
+          <div className="blog-layout">
+            <article className="blog-reader">
+              <figure className="blog-cover">
+                <img
+                  src={activePost.image}
+                  alt={activePost.imageAlt}
+                  loading="lazy"
+                />
+                <figcaption>{activePost.imageCaption}</figcaption>
+              </figure>
+
+              <div className="blog-content">
+                <div className="blog-meta">
+                  <span className="blog-tag">{activePost.tag}</span>
+                  <span>{activePost.date}</span>
+                </div>
+                <h3>{activePost.title}</h3>
+                <p className="blog-author">{activePost.author}</p>
+
+                {articleSections.map((section) => {
+                  const sectionId = `${activePost.id}-${section.id}`;
+
+                  return (
+                    <section
+                      key={sectionId}
+                      id={sectionId}
+                      className={`blog-article-section${section.tone ? ` blog-${section.tone}` : ''}`}
+                      aria-labelledby={`${sectionId}-heading`}
+                    >
+                      <h4 id={`${sectionId}-heading`}>{section.title}</h4>
+                      {section.paragraphs?.map((text) => (
+                        <p key={text}>{text}</p>
+                      ))}
+                      {section.items && (
+                        <ul className="blog-list">
+                          {section.items.map((item) => (
+                            <li
+                              key={typeof item === 'string' ? item : item.label}
+                            >
+                              {typeof item === 'string' ? (
+                                item
+                              ) : (
+                                <>
+                                  <strong>{item.label}</strong>{' '}
+                                  {item.description}
+                                </>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {section.table && (
+                        <div
+                          className="blog-table-wrap"
+                          role="region"
+                          aria-label={`${section.title} table`}
+                          tabIndex={0}
+                        >
+                          <table>
+                            <caption className="sr-only">
+                              {section.title}
+                            </caption>
+                            <thead>
+                              <tr>
+                                {section.table.headers.map((header) => (
+                                  <th key={header} scope="col">
+                                    {header}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {section.table.rows.map((row) => (
+                                <tr key={row[0]}>
+                                  {row.map((cell, index) => (
+                                    <td key={`${row[0]}-${index}`}>{cell}</td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                      {section.note && (
+                        <p className="blog-note">{section.note}</p>
+                      )}
+                      {section.links?.map((link) => (
+                        <a
+                          key={link.href}
+                          className="blog-inline-link"
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {link.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </section>
+                  );
+                })}
+              </div>
+            </article>
+
+            <aside className="blog-sidebar" aria-label="Blog navigation">
+              <nav className="blog-toc" aria-labelledby="blog-toc-title">
+                <h3 id="blog-toc-title">Table of Contents</h3>
+                <ol>
+                  {blogSections.map((section, index) => (
+                    <li key={section.id}>
+                      <a href={`#${section.id}`}>
+                        <span>{String(index + 1).padStart(2, '0')}</span>
+                        {section.label}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+
+              <div className="blog-recent">
+                <h3>Recent Stories</h3>
+                <div className="blog-recent-list">
+                  {BLOG_POSTS.map((post) => (
+                    <button
+                      key={post.id}
+                      type="button"
+                      className={
+                        post.id === activePost.id
+                          ? 'blog-recent-item active'
+                          : 'blog-recent-item'
+                      }
+                      aria-current={
+                        post.id === activePost.id ? 'page' : undefined
+                      }
+                      onClick={() => setActivePostId(post.id)}
+                    >
+                      <span>{post.tag}</span>
+                      <strong>{post.title}</strong>
+                      <span className="blog-recent-date">{post.date}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
         {/* Gallery */}
         <section id="gallery" className="section-block">
           <div className="gallery-top">
             <div>
               <h2>Gallery</h2>
-              <p>Projects Photographs.</p>
             </div>
             <div className="filter-bar" role="tablist" aria-label="Gallery filters">
               <button
@@ -824,12 +1261,21 @@ function App() {
               >
                 IoT Workshop (5)
               </button>
+
+              <button
+                type="button"
+                className={galleryFilter === 'iot-kitchen' ? 'active' : ''}
+                onClick={() => setGalleryFilter('iot-kitchen')}
+              >
+                IoT Project (4)
+              </button>
+
               <button
                 type="button"
                 className={galleryFilter === 'plantation' ? 'active' : ''}
                 onClick={() => setGalleryFilter('plantation')}
               >
-                Tree Plantation (9)
+                Tree Plantation (7)
               </button>
             </div>
           </div>
@@ -877,73 +1323,35 @@ function App() {
           </div>
         </section>
 
-        {/* Blog */}
-        <section id="blog" className="section-block">
-          <div className="section-heading">
-            <h2>Blog</h2>
-            <p>Full write-ups from fieldwork, workshops, and hardware builds.</p>
-          </div>
-
-          <div className="blog-selector">
-            {BLOG_POSTS.map((post) => (
-              <button
-                key={post.id}
-                type="button"
-                className={post.id === activePost.id ? 'active' : ''}
-                onClick={() => setActivePostId(post.id)}
-              >
-                <span>{post.tag}</span>
-                <strong>{post.title}</strong>
-              </button>
-            ))}
-          </div>
-
-          <article className="blog-reader">
-            <div className="blog-meta">
-              <span>{activePost.tag}</span>
-              <span>{activePost.date}</span>
-            </div>
-            <h3>{activePost.title}</h3>
-            <p className="blog-author">{activePost.author}</p>
-
-            {activePost.paragraphs.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-
-            <h4>{activePost.subheading}</h4>
-            {activePost.body.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-
-            <h4>Key Takeaways</h4>
-            <ul className="blog-list">
-              {activePost.takeaways.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-
-            <p className="blog-closing">{activePost.closing}</p>
-          </article>
-        </section>
-
         {/* Contact */}
         <section id="contact" className="section-block contact-section">
+          <div className="section-heading">
+            <h2>Contact</h2>
+            <p>
+              Have a project, a question, or an idea to explore? I’d be glad to
+              hear from you.
+            </p>
+          </div>
+
           <div className="contact-grid">
-            <div>
-              <h2>Contact</h2>
+            <aside className="contact-details-card">
+              <span className="contact-availability">
+                <span aria-hidden="true" />
+                Open to new conversations
+              </span>
+              <h3>Let’s make something meaningful.</h3>
               <p>
-                Open to collaborative web builds, IoT experiments, student
-                workshops, and opportunities.
+                Whether it’s a web build, an IoT experiment, or a community
+                workshop, feel free to get in touch.
               </p>
               <ul className="contact-list">
                 <li>
-                  Email:{' '}
-                  <a href="mailto:govindchandbatala@gmail.com">
-                    govindchandbatala@gmail.com
-                  </a>
+                  <span>Email</span>
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                 </li>
                 <li>
-                  phone: <a href= "tel:+977-986-024-8822">+977 9766991716</a>
+                  <span>Phone</span>
+                  <a href="tel:+977-986-024-8822">+977 9766991716</a>
                 </li>
               </ul>
               <div className="social-links">
@@ -959,54 +1367,96 @@ function App() {
                   </a>
                 ))}
               </div>
-            </div>
+            </aside>
 
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <label>
+            <form
+              className="contact-form"
+              onSubmit={handleSubmit}
+              aria-describedby="contact-privacy-note"
+            >
+              <div className="contact-form-heading">
+                <span>DROP A NOTE</span>
+                <h3>Send a message</h3>
+                <p>Fill in the details and I’ll get back to you by email.</p>
+              </div>
+
+              <label htmlFor="contact-name">
                 Name
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
+                  maxLength={100}
                   required
                   value={formState.name}
-                  onChange={(e) =>
-                    setFormState({ ...formState, name: e.target.value })
+                  onChange={(event) =>
+                    setFormState({ ...formState, name: event.target.value })
                   }
                   placeholder="Your name"
                 />
               </label>
-              <label>
+              <label htmlFor="contact-email">
                 Email
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  maxLength={254}
                   required
                   value={formState.email}
-                  onChange={(e) =>
-                    setFormState({ ...formState, email: e.target.value })
+                  onChange={(event) =>
+                    setFormState({ ...formState, email: event.target.value })
                   }
                   placeholder="you@example.com"
                 />
               </label>
-              <label>
+              <label htmlFor="contact-message">
                 Message
                 <textarea
-                  rows="4"
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  maxLength={5000}
                   required
                   value={formState.message}
-                  onChange={(e) =>
-                    setFormState({ ...formState, message: e.target.value })
+                  onChange={(event) =>
+                    setFormState({ ...formState, message: event.target.value })
                   }
                   placeholder="Tell me about your project or idea..."
                 />
               </label>
-              <button type="submit" className="primary-btn">
-                Send Message
+
+              <p id="contact-privacy-note" className="contact-privacy-note">
+                Your message is sent to Govind’s inbox when email delivery is
+                configured. Please don’t include sensitive information.
+              </p>
+
+              <button
+                type="submit"
+                className="primary-btn"
+                disabled={contactBusy}
+              >
+                {contactBusy ? 'Sending…' : 'Send Message'}
+                {!contactBusy && <span aria-hidden="true">↗</span>}
               </button>
+
               {submitted && (
-                <p className="form-status">
-                  Thanks—your note has been recorded locally. Connect Formspree or
-                  EmailJS for live email delivery.
+                <p className="contact-feedback success" role="status">
+                  Thanks! Your message was sent successfully.
                 </p>
               )}
+              {contactError && (
+                <div className="contact-feedback error" role="alert">
+                  <p>{contactError}</p>
+                  <a href={emailDraftHref}>Open a prefilled email instead</a>
+                </div>
+              )}
+              <p className="contact-email-fallback">
+                Prefer your email app?{' '}
+                <a href={emailDraftHref}>Open a prefilled email</a>.
+              </p>
             </form>
           </div>
         </section>

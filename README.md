@@ -26,6 +26,25 @@ the server. Do not use a `VITE_` prefix for the API key or commit `.env.local`.
 Without the key, the assistant uses built-in answers for Govind's profile and
 clearly reports that general questions need the Gemini service.
 
+## Contact form email delivery
+
+The contact form sends messages through the server-side `/api/contact` endpoint
+using [Resend](https://resend.com). Create a Resend API key and verify a sender
+address or domain, then add these values to `.env.local` for local development:
+
+```dotenv
+RESEND_API_KEY=your-server-side-key
+RESEND_FROM=Govind Portfolio <contact@your-verified-domain.example>
+# Optional; defaults to the contact email shown on the portfolio.
+CONTACT_TO=your-inbox@example.com
+```
+
+Set the same variables in your serverless host's environment settings before
+deploying. Keep the API key server-side and never use a `VITE_` prefix. The Vite
+development server exposes `/api/contact`; static GitHub Pages deployments
+cannot run this endpoint, so the form provides a prefilled email-app fallback.
+`RESEND_FROM` must use an address on a domain verified in your Resend account.
+
 The Gemini free tier has usage limits. Google's free-tier terms may use prompts
 and responses to improve its services, so visitors should not submit sensitive
 personal information. See [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
