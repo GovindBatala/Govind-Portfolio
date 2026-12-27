@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import './PortfolioRefresh.css';
 
 const CONTACT_EMAIL = 'govindchandbatala@gmail.com';
 
@@ -89,7 +90,7 @@ const GALLERY_ITEMS = [
   {
     id: 'iot-2',
     category: 'iot',
-    title: 'Grade 9 IoT Workshop - Group Photo',
+    title: 'Group Photo with Students & our Team',
     caption: 'Students, teammates, and workshop banner at Padmashree College',
     src: '/gallery/iot-group.jpeg',
   },
@@ -103,8 +104,8 @@ const GALLERY_ITEMS = [
   {
     id: 'iot-4',
     category: 'iot',
-    title: 'Team Walkthrough at the Podium',
-    caption: 'Live telemetry review and Q&A during the session',
+    title: 'Live IoT Project Demonstration & Q&A',
+    caption: 'Presenting the Smart Community Garden & Environmental Safety Hub to students',
     src: '/gallery/iot-podium.jpg',
   },
   {
@@ -145,57 +146,57 @@ const GALLERY_ITEMS = [
   {
     id: 'tree1',
     category: 'plant',
-    title: 'Tree Plantation Program, Tokha Ward-3',
-    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    title: 'Plantation Day at Saraswoti High School, Tokha Ward-3',
+    caption: 'Volunteers and community partners gather with saplings at the planting site for photo session.',
     src: '/gallery/tt1.jpg',
   },
   {
     id: 'tree2',
     category: 'plant',
-    title: 'Tree Plantation Program, Tokha Ward-3',
-    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    title: 'Planting Together',
+    caption: 'Govind, a teacher, Local person and 2 community partners set a young sapling into the soil.',
     src: '/gallery/tt2.jpg',
   },
   {
     id: 'tree3',
     category: 'plant',
-    title: 'Tree Plantation Program, Tokha Ward-3',
-    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
-    src: '/gallery/tt3.jpg',
+    title: 'Students with Their Saplings',
+    caption: 'Two students proudly show the young trees prepared for planting.',
+    src: '/gallery/tt4.jpg',
   },
   {
     id: 'tree4',
     category: 'plant',
-    title: 'Tree Plantation Program, Tokha Ward-3',
-    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
-    src: '/gallery/tt4.jpg',
+    title: 'Planting on School Grounds',
+    caption: 'A community volunteer,Ward chairperson & a teacher places a sapling into the prepared hillside soil.',
+    src: '/gallery/tt3.jpg',
   },
   {
     id: 'tree5',
     category: 'plant',
-    title: 'Tree Plantation Program, Tokha Ward-3',
-    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
-    src: '/gallery/tt5.jpg',
+    title: 'A Volunteer Uncle Plants a Flowering Sapling',
+    caption: 'A participant plants a flowering sapling beside the school’s open green space.',
+    src: '/gallery/tt6.jpg',
   },
   {
     id: 'tree6',
     category: 'plant',
-    title: 'Tree Plantation Program, Tokha Ward-3',
-    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
-    src: '/gallery/tt6.jpg',
+    title: 'A school teacher plants a sapling',
+    caption: 'A Saraswoti school family settles a young tree into the Tokha planting site.',
+    src: '/gallery/tt5.jpg',
   },
   {
     id: 'tree7',
     category: 'plant',
-    title: 'Tree Plantation Program, Tokha Ward-3',
-    caption: 'Tokha Ward-3 community plantation with Padmashree College & Clean up Nepal',
+    title: 'The Student Team',
+    caption: 'Four teammates pause with saplings during the community planting day.',
     src: '/gallery/tt7.jpg',
   },
 ];
 
 const MEDIA_HIGHLIGHTS = [
   {
-    title: 'IoT (Internet of Things) Workshop !!',
+    title: 'Smart Community Garden & Environmental Safety Hub',
     meta: 'YouTube • Code With Govind',
     summary:
       'Hands-on walkthrough of sensors and automated response from the Grade 9 workshop.',
@@ -228,15 +229,15 @@ const BLOG_POSTS = [
     imageAlt: 'Students and community members at the Tokha tree plantation',
     imageCaption: 'Students and community partners planting for a greener Tokha.',
     paragraphs: [
-      'As an IT student in Kathmandu, most of my days are spent staring at screens—building web applications, wiring up sensors, and debugging code. But on August 7, 2026, my classmates and I stepped away from our laptops to take on a very different kind of project: putting roots into the ground under the Nature Conservation Project in Bagmati Province.',
+      'As an IT student in Kathmandu, most of my days are spent on screens, building web applications, wiring up sensors, and debugging code. But on August 7, 2026, my classmates and I stepped away from our laptops to take on a very different kind of project: putting roots into the ground under the Nature Conservation Project in Bagmati Province.',
       'What started as a student-led initiative at Padmashree College quickly grew into a real, hands-on community effort in Kathmandu. Here is a look at how we made it happen, the support that made it possible, and what we learned along the way.',
     ],
     subheading: 'From Planning to Planting',
     body: [
-      'Organizing a tree plantation drive sounds simple until you actually start coordinating logistics. Alongside my teammates Ayush Saud, Krishna KC, Nishan Sunuwar, and Sagar Gautam, we had to balance academic deadlines—including our April–May 2026 exams—while securing saplings, locking down locations, and coordinating with our sponsor.',
-      'We started by securing sapling allocations from the Division Forest Office Kathmandu. Most importantly, we were sponsored and supported by Clean Up Nepal, who played a huge role in helping us turn this idea into reality. Their guidance, backing, and flexibility—even when our exams forced us to reschedule our offline coordination meeting to May 10, 2026—kept our momentum alive and helped us carry the project across the finish line.',
-      'On August 7, 2026, once the planning phase wrapped up, the real work began on the ground at Saraswoti High School, Tokha. Together with around 25 participants—including 3 ward chairpersons, the school principal and teachers, Clean Up Nepal staff, our 5-person team, and school students—we planted 75 to 85 saplings, turning open school grounds into a greener space for students.',
-      'Seeing those saplings in the soil—after weeks of emails, meetings, and scheduling—felt completely different from finishing a coding assignment. It was tangible, immediate, and something that will keep growing long after we graduate.',
+      'Organizing a tree plantation drive sounds simple until you actually start coordinating logistics. Alongside my teammates Ayush Saud, Krishna KC, Nishan Sunuwar, and Sagar Gautam, we had to balance academic deadlines, including our April and May 2026 exams, while securing saplings, locking down locations, and coordinating with our sponsor.',
+      'We started by securing sapling allocations from the Division Forest Office Kathmandu. Most importantly, we were sponsored and supported by Clean Up Nepal, who played a huge role in helping us turn this idea into reality. Their guidance, backing, and flexibility helped us keep momentum, even when exams forced us to reschedule our offline coordination meeting to May 10, 2026.',
+      'On August 7, 2026, once the planning phase wrapped up, the real work began on the ground at Saraswoti High School, Tokha. Together with around 25 participants, including 3 ward chairpersons, the school principal and teachers, Clean Up Nepal staff, our 5-person team, and school students, we planted 75 to 85 saplings, turning open school grounds into a greener space for students.',
+      'Seeing those saplings in the soil, after weeks of emails, meetings, and scheduling, felt completely different from finishing a coding assignment. It was tangible, immediate, and something that will keep growing long after we graduate.',
     ],
     takeaways: [
       'Coordination matters as much as effort. Getting saplings, permissions, and volunteers aligned in the right place at the right time requires patience and teamwork.',
@@ -249,32 +250,191 @@ const BLOG_POSTS = [
   {
     id: 'iot-workshop',
     date: 'November 20, 2026',
-    tag: 'IoT Workshop',
-    title:
-      'Bringing IoT to Life: Teaching Grade 9 Students Through a Smart Community Garden Workshop',
+    tag: 'IoT Education',
+    title: 'Taking IoT Beyond the Textbook: A Hands-on Workshop for Grade 9',
     author: 'By Govind Chand Batala',
     image: '/gallery/iot-demo.jpg',
     imageAlt: 'Govind demonstrating a sensor-powered IoT project to students',
-    imageCaption: 'A live sensor demonstration at the Smart Community Garden workshop.',
-    paragraphs: [
-      'As an IT student at Padmashree College, my days are usually spent debugging code and building web apps. But on November 20, 2026, I stepped into the role of a workshop facilitator. Along with my teammates Bishal Bista, Prabhav Kumar, and Shiva Sharan Dahal, I delivered a live, hands-on Internet of Things (IoT) workshop for Grade 9 students titled "Smart Community Garden & Environmental Safety Hub."',
-      'Our goal was simple: take concepts like sensors, microcontrollers, and automation—things that often feel abstract in textbooks—and show how they actually work in the real world.',
+    imageCaption:
+      'A live demonstration during the Smart Community Garden & Environmental Safety Hub workshop.',
+    sections: [
+      {
+        id: 'overview',
+        title: 'Workshop Overview & Learning Objectives',
+        paragraphs: [
+          'On 20 November 2026, our four-member team, IoT Innovators, delivered the Smart Community Garden & Environmental Safety Hub workshop for 21 Grade 9 students from Apple International School. The 90-minute session was hosted at Padmashree College’s Rara Hall in Tinkune, Kathmandu.',
+          'The goal was to make the basic IoT cycle of sensing, processing, and action visible through working prototypes. Rather than teach circuit design in a single session, we connected familiar situations such as dry soil, household hazards, and room conditions to sensors, a microcontroller, and real outputs.',
+        ],
+      },
+      {
+        id: 'demonstrations',
+        title: 'Three Demonstrations: From Sensor to Response',
+        paragraphs: [
+          'Each demonstration used an ESP8266 NodeMCU programmed with the Arduino IDE. Students could observe how a sensor reading reached the controller and how the system responded.',
+        ],
+        items: [
+          {
+            label: 'Smart plant watering.',
+            description:
+              'A soil-moisture sensor monitored the soil. When it became dry, the NodeMCU switched a relay to run a 5V water pump; the pump stopped when the soil reached the desired moisture level. This showed a simple feedback loop for plant care and water use.',
+          },
+          {
+            label: 'Home fire and gas safety.',
+            description:
+              'An MQ-2 gas sensor and a flame sensor demonstrated household hazard detection. A 16×2 I2C LCD displayed the system status and alert messages.',
+          },
+          {
+            label: 'Room climate and intruder monitoring.',
+            description:
+              'A DHT11 measured temperature and humidity while a PIR sensor detected motion. Students saw how the system could monitor room conditions and signal movement.',
+          },
+        ],
+      },
+      {
+        id: 'schedule',
+        title: 'Workshop Format & Schedule',
+        paragraphs: [
+          'We planned the session around a short introduction, three focused live demonstrations, and a longer practical segment so students could interact with the systems and ask questions.',
+        ],
+        table: {
+          headers: ['Duration', 'Activity', 'Focus'],
+          rows: [
+            ['5 minutes', 'Welcome and introduction', 'Meet the team and introduce IoT basics.'],
+            ['15 minutes', 'Smart plant watering', 'Soil-moisture sensing and automatic pump control.'],
+            ['15 minutes', 'Fire and gas safety', 'MQ-2 and flame sensing with LCD status messages.'],
+            ['15 minutes', 'Climate and intruder monitor', 'Temperature, humidity, and motion sensing.'],
+            ['40 minutes', 'Hands-on practice and Q&A', 'Explore the demonstrations, test sensors, and ask questions.'],
+          ],
+        },
+      },
+      {
+        id: 'team',
+        title: 'My Contribution & Team Responsibilities',
+        paragraphs: [
+          'The workshop was a shared project, with each member responsible for a distinct part of the preparation and delivery.',
+        ],
+        items: [
+          {
+            label: 'Govind Chand Batala.',
+            description:
+              'Coordinated the team and school communication, prepared and presented the smart plant-watering demonstration, and edited the three-minute workshop video.',
+          },
+          {
+            label: 'Bishal Bista.',
+            description:
+              'Documented the event through photography and video, and prepared and presented the room-climate and intruder-monitor demonstration.',
+          },
+          {
+            label: 'Prabhav Kumar.',
+            description:
+              'Led the fire and gas safety demonstration and its safety arrangements, and handled report documentation and banner design.',
+          },
+          {
+            label: 'Shiva Sharan Dahal.',
+            description:
+              'Managed the budget and event logistics, including the room setup, projector, banner, and refreshments.',
+          },
+        ],
+      },
+      {
+        id: 'preparation',
+        title: 'Preparation, Resources & Budget',
+        paragraphs: [
+          'Planning began in September. We assembled and tested the circuits on 18 November, rehearsed the 90-minute session on 19 November, and delivered the workshop the following day. Pre-testing helped us check sensor behavior and prepare backup NodeMCU and jumper wires.',
+          'The team self-funded the event and reused IoT components members already owned. The reported cash expenses were NPR 660 in total, shared equally by the four members.',
+        ],
+        table: {
+          headers: ['Expense', 'Cost (NPR)'],
+          rows: [
+            ['Workshop banner', '400'],
+            ['Lighter', '20'],
+            ['Snacks', '240'],
+            ['Total', '660'],
+            ['Contribution per team member', '165'],
+          ],
+        },
+      },
+      {
+        id: 'challenges',
+        title: 'Challenges & How We Managed Them',
+        items: [
+          {
+            label: 'A short session for a beginner audience.',
+            description:
+              'We assigned presenters, rehearsed the schedule, and explained technical ideas in everyday language rather than assuming prior electronics knowledge.',
+          },
+          {
+            label: 'Sensor behavior during a live demonstration.',
+            description:
+              'We tested the circuits and set thresholds in advance, allowed sensors time to stabilize, and kept spare NodeMCU and jumper wires available.',
+          },
+          {
+            label: 'Water and flame in a classroom.',
+            description:
+              'We used low-voltage circuits, kept the water container separate from the electronics, and restricted lighter handling to team members.',
+          },
+          {
+            label: 'Giving 21 students time to participate.',
+            description:
+              'Students worked in small groups and rotated between demonstration tables during the hands-on portion.',
+          },
+          {
+            label: 'Working within a limited budget.',
+            description:
+              'We reused components already owned by the team, planned purchases in advance, and split the NPR 660 cash expense equally.',
+          },
+        ],
+        note:
+          'These were educational prototypes used for a supervised workshop, not certified home-safety or fire-protection equipment.',
+      },
+      {
+        id: 'outcomes',
+        title: 'Outcomes & Lessons',
+        paragraphs: [
+          'The team delivered all three demonstrations to 21 students and reserved 40 minutes for hands-on exploration and questions. The project report records that the planned session was completed and that students had the opportunity to try the systems in small groups.',
+          'For our team, the work extended beyond wiring and code: it involved planning, coordination with a school, budgeting, risk management, presenting technical ideas clearly, and documenting the event. A future session could use a short feedback form to measure learning more formally.',
+        ],
+      },
+      {
+        id: 'next-steps',
+        title: 'What We Would Improve Next',
+        items: [
+          {
+            label: 'Allow more build time.',
+            description:
+              'A two- to three-hour session would give students time to assemble a basic sensor-and-output circuit themselves.',
+          },
+          {
+            label: 'Prepare group kits and take-home material.',
+            description:
+              'Small component kits, circuit guides, and sample code would help students continue experimenting after the workshop.',
+          },
+          {
+            label: 'Reach more students and measure learning.',
+            description:
+              'Repeat the session for other grade levels and use a short feedback form to improve future workshops.',
+          },
+          {
+            label: 'Seek support for expansion.',
+            description:
+              'Partnerships or sponsorship could help provide more components and extend the workshop to additional schools.',
+          },
+        ],
+      },
+      {
+        id: 'credits',
+        title: 'Acknowledgements & Workshop Video',
+        paragraphs: [
+          'Thank you to Apple International School, Padmashree College, our lecturer Mr. Manik Khadka, the participating students, and my teammates Bishal Bista, Prabhav Kumar, and Shiva Sharan Dahal for making the workshop possible.',
+        ],
+        links: [
+          {
+            label: 'Watch the workshop recap',
+            href: 'https://youtu.be/75Zf5k6f3E4?si=BN9GiyK7zPHSfjCV',
+          },
+        ],
+      },
     ],
-    subheading: 'What We Built & Demonstrated',
-    body: [
-      'Climate Monitoring: Tracking environmental conditions to help manage a garden space.',
-      'Intruder Detection: Demonstrating automated alerts when unexpected movement is detected.',
-      'Fire Safety: Highlighting early detection systems that spot hazards quickly and trigger warnings.',
-      'Water-Level Monitoring: Explaining how smart systems track water levels to prevent overflow or shortage.',
-      'Seeing the students’ reactions when a live sensor responded immediately to a change in front of them was easily the best part of the day. Introducing Grade 9 students to IoT helps bridge the gap between software and the physical world.',
-    ],
-    takeaways: [
-      'Clarity beats complexity. Explaining technical systems to younger students forces you to strip away jargon and focus on how things actually work.',
-      'Teamwork makes live demos smooth. Working with Bishal, Prabhav, and Shiva kept every part of the demonstration organized and engaging.',
-      'Curiosity is contagious. When students see that tech can solve everyday problems, they immediately start imagining what they could build next.',
-    ],
-    closing:
-      'A big thank you to Bishal Bista, Prabhav Kumar, and Shiva Sharan Dahal for putting this workshop together, and to the Grade 9 students for their energy and questions.',
   },
   {
     id: 'smart-kitchen',
@@ -468,7 +628,7 @@ const BLOG_POSTS = [
         id: 'credits',
         title: 'Project Credits & Demo Video',
         paragraphs: [
-          'Course: EC3276 — Internet of Things, Bachelor of Information Technology (Hons).',
+          'Course: EC3276, Internet of Things, Bachelor of Information Technology (Hons).',
           'Institution: Padmashree College, Department of Information Technology. Supervisor: Er. Saroj Chaudhary.',
           'Nexus Group: Biplav Adhikari, Bibek Basnet, Govind Batala, and Samikshya Thapa.',
         ],
@@ -606,8 +766,9 @@ function App() {
           >
             {[
               ['home', 'Home'],
-              ['journey', 'Journey'],
               ['projects', 'Projects'],
+              ['journey', 'Journey'],
+              ['skills', 'Skills'],
               ['resume', 'Resume'],
               ['blog', 'Blog'],
               ['gallery', 'Gallery'],
@@ -632,21 +793,26 @@ function App() {
         {/* Home / Hero */}
         <section id="home" className="hero-section">
           <div className="hero-text">
-            <span className="eyebrow">BIT STUDENT • WEB &amp; IOT EXPLORER</span>
-            <h1>Bridging digital experiences with physical IoT Systems.</h1>
+            <span className="eyebrow">IT STUDENT · WEB DEVELOPMENT · IOT</span>
+            <h1>I build useful things for screens and the real world.</h1>
             <p>
-              I am Govind Chand Batala, a Bachelor in Information Technology (BIT)
-              student at Padmashree College in Kathmandu. My work spans responsive
-              frontend builds, microcontroller prototyping, and community tech
-              workshops.
+              I’m Govind, a BIT student in Kathmandu exploring the space between
+              thoughtful web experiences, connected devices, and technology that
+              brings people together.
             </p>
             <div className="hero-actions">
               <a href="#projects" className="primary-btn">
-                Explore Projects
+                Explore selected work <span aria-hidden="true">↘</span>
               </a>
               <a href="#contact" className="secondary-btn">
-                Get in Touch
+                Let’s talk
               </a>
+            </div>
+            <div className="hero-proof">
+              <span>RECENT WORK</span>
+              <p>
+                IoT Workshop conducted for Grade 9 Students · Kathmandu, 2026
+              </p>
             </div>
           </div>
 
@@ -663,7 +829,7 @@ function App() {
               <div className="profile-fallback">Add /gallery/profile.jpeg</div>
             </div>
             <div className="hero-card-footer">
-              <span className="role-tag">Hey there!</span>
+              <span className="role-tag">Kathmandu, Nepal</span>
               <a
                 href="https://www.linkedin.com/in/govind-chand-batala-494539321"
                 target="_blank"
@@ -673,6 +839,35 @@ function App() {
               </a>
             </div>
           </aside>
+        </section>
+
+        {/* Selected work */}
+        <section id="projects" className="section-block">
+          <div className="section-heading">
+            <span className="section-kicker">A FEW THINGS I’VE MADE</span>
+            <h2>Selected work</h2>
+            <p>
+              A mix of web experiences and hands-on projects connecting software
+              to everyday problems.
+            </p>
+          </div>
+          <div className="projects-grid">
+            {PROJECTS.map((project) => (
+              <article key={project.title} className="project-card">
+                <span className="pill">{project.tag}</span>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
+                >
+                  {project.linkLabel} <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+            ))}
+          </div>
         </section>
 
         {/* Journey */}
@@ -686,16 +881,16 @@ function App() {
               <h3>Education &amp; Focus</h3>
               <div className="timeline-item">
                 <span className="date">
-                  2024 – Ongoing (Bachelor in Information Technology)
+                  2024 to present (Bachelor in Information Technology)
                 </span>
                 <h4>Padmashree International College/Nilai University</h4>
               </div>
               <div className="timeline-item">
-                <span className="date">2023 – N.E.B (Higher Secondary School)</span>
+                <span className="date">2023 · N.E.B (Higher Secondary School)</span>
                 <h4>Birendra Vidhya Mandir Secondary School</h4>
               </div>
               <div className="timeline-item">
-                <span className="date">2021 – S.E.E (Secondary School)</span>
+                <span className="date">2021 · S.E.E (Secondary School)</span>
                 <h4>Saraswati Secondary School</h4>
               </div>
             </article>
@@ -705,7 +900,7 @@ function App() {
                 <span className="date">Aug 2026</span>
                 <h4>Tree Plantation, Tokha Ward-3</h4>
                 <p>
-                  Collaborative plantation initiative with Padmashree College
+                  Collaborative plantation initiative with Nature Conservation Project
                   &amp; Clean up Nepal.
                 </p>
               </div>
@@ -721,7 +916,7 @@ function App() {
                 <span className="date">Dec 2026</span>
                 <h4>Kitchen Smoke & Exhaust Fan System</h4>
                 <p>
-                  An IOT safety system designed for home kitchen.
+                  An IoT Safety system designed for Smart home kitchens.
                 </p>
               </div>
             </article>
@@ -729,13 +924,16 @@ function App() {
         </section>
 
         {/* Skills */}
-        <section className="section-block">
-          <h2>Skills</h2>
+        <section id="skills" className="section-block">
+          <div className="section-heading">
+            <span className="section-kicker">TOOLS &amp; INTERESTS</span>
+            <h2>What I work with</h2>
+          </div>
           <div className="services-grid">
             <article className="service-card">
               <h3>Frontend &amp; UI</h3>
               <p>
-                HTML5, CSS3, JavaScript, ,MYSQL, and GitHub.
+                HTML, CSS, JavaScript, MySQL, and GitHub.
               </p>
             </article>
             <article className="service-card">
@@ -747,34 +945,9 @@ function App() {
             <article className="service-card">
               <h3>Cloud &amp; Media</h3>
               <p>
-                Firebase Realtime Database, Blynk IoT and Video editing, Photography.
+                Firebase Realtime Database, Blynk IoT, video editing, and photography.
               </p>
             </article>
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" className="section-block">
-          <div className="section-heading">
-            <h2>Projects</h2>
-            <p>Live web builds, IoT Projects, and community highlights.</p>
-          </div>
-          <div className="projects-grid">
-            {PROJECTS.map((project) => (
-              <article key={project.title} className="project-card">
-                <span className="pill">{project.tag}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-link"
-                >
-                  {project.linkLabel} →
-                </a>
-              </article>
-            ))}
           </div>
         </section>
 
@@ -1124,7 +1297,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <p>© 2026 Govind Chandbatala. All rights reserved.</p>
+        <p>© 2026 Govind Chand Batala. All rights reserved.</p>
       </footer>
     </div>
   );
