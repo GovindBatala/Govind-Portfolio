@@ -197,14 +197,14 @@ const GALLERY_ITEMS = [
 const MEDIA_HIGHLIGHTS = [
   {
     title: 'Smart Community Garden & Environmental Safety Hub',
-    meta: 'YouTube • Code With Govind',
+    meta: 'YouTube • Code With Govind | Click to Watch',
     summary:
       'Hands-on walkthrough of sensors and automated response from the Grade 9 workshop.',
     href: 'https://youtu.be/75Zf5k6f3E4?si=BN9GiyK7zPHSfjCV',
   },
   {
     title: 'The Mirror | Integrity and Anti-Corruption PSA',
-    meta: 'YouTube • Code With Govind',
+    meta: 'YouTube • Code With Govind | Click to Watch',
     summary:
       'Educational short film exploring ethics, accountability, and anti-corruption.',
     href: 'https://youtu.be/gFkxA4UciGg?si=uWYGAzSQQPa4Va5g',
