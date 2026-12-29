@@ -793,8 +793,8 @@ function App() {
         {/* Home / Hero */}
         <section id="home" className="hero-section">
           <div className="hero-text">
-            <span className="eyebrow">IT STUDENT · WEB DEVELOPMENT · IOT</span>
-            <h1>I build useful things for screens and the real world.</h1>
+            <span className="eyebrow">IT STUDENT · WEB DEVELOPER · IOT</span>
+            <h1>Crafting seamless web apps and connected IoT solutions.</h1>
             <p>
               I’m Govind, a BIT student in Kathmandu exploring the space between
               thoughtful web experiences, connected devices, and technology that
@@ -802,7 +802,7 @@ function App() {
             </p>
             <div className="hero-actions">
               <a href="#projects" className="primary-btn">
-                Explore selected work <span aria-hidden="true">↘</span>
+                Explore my work <span aria-hidden="true">↘</span>
               </a>
               <a href="#contact" className="secondary-btn">
                 Let’s talk
@@ -811,7 +811,7 @@ function App() {
             <div className="hero-proof">
               <span>RECENT WORK</span>
               <p>
-                IoT Workshop conducted for Grade 9 Students · Kathmandu, 2026
+                IoT Workshop for Grade 9 Students - Kathmandu, 2026
               </p>
             </div>
           </div>
@@ -874,7 +874,7 @@ function App() {
         <section id="journey" className="section-block">
           <div className="section-heading">
             <h2>Journey</h2>
-            <p>Education, hands-on engineering, and civic initiatives.</p>
+            <p>Education, Engineering, & Community Impact.</p>
           </div>
           <div className="cards-two-col">
             <article className="card">
